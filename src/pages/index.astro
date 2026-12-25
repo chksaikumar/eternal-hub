@@ -6,17 +6,17 @@ import { LINES, PRODUCTS, FAQS, TESTIMONIALS, waLink, PHONE_DISPLAY } from '../d
 
 const featured = PRODUCTS.filter((p) => p.featured);
 const REELS = [
-  { code: 'DeG1Ba3zPKm', caption: 'Customer review: unboxing her custom frame' },
-  { code: 'Dd_m23IMyvV', caption: 'Customer review: LED frame reveal' },
-  { code: 'Dd6mBfZMZBZ', caption: 'How our cutout frames are made' },
-  { code: 'Dd328ouMWc-', caption: 'LED frames that glow' },
-  { code: 'Dcv67iuMxa_', caption: 'Divine collection: Venkateshwara art' },
-  { code: 'DdyIBPvsoKW', caption: 'Return gifts, packed with love' },
-  { code: 'DeE85akzTIX', caption: 'Custom fridge magnets' },
+  { code: 'DeG1Ba3zPKm', art: 'cutout', caption: 'Customer review: unboxing her custom frame' },
+  { code: 'Dd_m23IMyvV', art: 'led', caption: 'Customer review: LED frame reveal' },
+  { code: 'Dd6mBfZMZBZ', art: 'cutout', caption: 'How our cutout frames are made' },
+  { code: 'Dd328ouMWc-', art: 'led', caption: 'LED frames that glow' },
+  { code: 'Dcv67iuMxa_', art: 'divine', caption: 'Divine collection: Venkateshwara art' },
+  { code: 'DdyIBPvsoKW', art: 'returngift', caption: 'Return gifts, packed with love' },
+  { code: 'DeE85akzTIX', art: 'magnet', caption: 'Custom fridge magnets' },
 ];
 const showcase = [
-  { art: 'logo-mount', photo: '/products/logo-mounts.jpg', label: 'Logo Mounts', price: 'from Rs 599', tilt: '-rotate-6', pos: 'z-10 -mr-10 mt-8' },
-  { art: 'divine', photo: '/products/divine.jpg', label: 'Divine Collection', price: 'puja room art', tilt: 'rotate-3', pos: 'z-20' },
+  { art: 'logo-mount', photo: null, label: 'Logo Mounts', price: 'from Rs 599', tilt: '-rotate-6', pos: 'z-10 -mr-10 mt-8' },
+  { art: 'divine', photo: null, label: 'Divine Collection', price: 'puja room art', tilt: 'rotate-3', pos: 'z-20' },
   { art: 'led', photo: null, label: 'LED Frames', price: 'glowing gifts', tilt: 'rotate-6', pos: 'z-10 -ml-10 mt-12' },
 ];
 ---
@@ -38,9 +38,9 @@ const showcase = [
             <span class="h-1.5 w-1.5 rounded-full bg-gold-400"></span>
             The gift atelier of India
           </p>
-          <h1 class="font-display text-4xl font-bold leading-[1.08] text-cream-50 sm:text-5xl lg:text-[3.6rem]">
-            Crafted in our factory.<br />
-            <span class="bg-gradient-to-r from-gold-200 via-gold-400 to-gold-300 bg-clip-text italic text-transparent">Gifted from your heart.</span>
+          <h1 class="hero-lines font-display text-4xl font-bold leading-[1.08] text-cream-50 sm:text-5xl lg:text-[3.6rem]">
+            <span class="hero-line"><span>Crafted in our factory.</span></span>
+            <span class="hero-line"><span class="bg-gradient-to-r from-gold-200 via-gold-400 to-gold-300 bg-clip-text italic text-transparent">Gifted from your heart.</span></span>
           </h1>
           <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-cream-200/85 sm:text-lg lg:mx-0">
             Premium acrylic logo mounts from <span class="font-semibold text-gold-300">Rs 599</span>, glowing LED frames, divine acrylic art and return gifts. Made by us, priced for you.
@@ -64,7 +64,7 @@ const showcase = [
         <div class="relative mx-auto hidden w-full max-w-md sm:block lg:max-w-none">
           <div class="flex items-start justify-center">
             {showcase.map((s) => (
-              <div class={`w-52 shrink-0 ${s.pos} ${s.tilt} transition-transform duration-500 hover:rotate-0 hover:scale-105 lg:w-60`}>
+              <div class={`show-card w-52 shrink-0 ${s.pos} ${s.tilt} transition-transform duration-500 hover:rotate-0 hover:scale-105 lg:w-60`}>
                 <div class="overflow-hidden rounded-3xl shadow-2xl shadow-black/50 ring-1 ring-gold-500/30">
                   {s.photo ? (
                     <img src={s.photo} alt={s.label} loading="lazy" class="aspect-[4/3] w-full object-cover" />
@@ -93,7 +93,7 @@ const showcase = [
         ))}
       </div>
     </div>
-    <style>.marquee{animation:marq 30s linear infinite;}@keyframes marq{to{transform:translateX(-50%)}}</style>
+    <style>.marquee{animation:marq 30s linear infinite;width:max-content}@media (prefers-reduced-motion: reduce){.marquee{animation:none}}@keyframes marq{to{transform:translateX(-50%)}}</style>
   </section>
 
   <!-- THE COLLECTION -->
@@ -101,11 +101,11 @@ const showcase = [
     <div class="text-center">
       <p class="section-eyebrow justify-center"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>The collection</p>
       <h2 class="section-title">Seven crafts, straight from our machines</h2>
-      <p class="mx-auto mt-4 max-w-2xl text-stone-600">Real products from our Instagram, made in our own unit. Pick your craft.</p>
+      <p class="mx-auto mt-4 max-w-2xl text-stone-600">Everything here is cut, printed and finished in our own unit. Pick your craft.</p>
     </div>
     <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {LINES.map((l, i) => (
-        <a href="/products" class={`card group !p-0 overflow-hidden ${i === 0 ? 'sm:col-span-2 lg:col-span-1 ring-2 !ring-gold-400/60' : ''}`}>
+        <a href="/products" style={`--i:${i % 3}`} class={`lasercut card group !p-0 overflow-hidden ${i === 0 ? 'sm:col-span-2 lg:col-span-1 ring-2 !ring-gold-400/60' : ''}`}>
           <div class="relative overflow-hidden">
             {l.photo ? (
               <img
@@ -183,16 +183,18 @@ const showcase = [
     <div class="mt-10 overflow-x-auto pb-4 [scrollbar-width:thin]">
       <div class="mx-auto flex w-max max-w-none snap-x snap-mandatory gap-5 px-4 sm:px-6">
         {REELS.map((r) => (
-          <figure class="w-[280px] shrink-0 snap-center overflow-hidden rounded-3xl bg-white/5 ring-1 ring-white/10 sm:w-[320px]">
-            <iframe
-              src={`https://www.instagram.com/reel/${r.code}/embed`}
-              loading="lazy"
-              title={r.caption}
-              class="h-[440px] w-full border-0 bg-forest-900"
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
-            ></iframe>
-            <figcaption class="border-t border-white/10 p-4 text-sm font-medium text-cream-200/90">{r.caption}</figcaption>
-          </figure>
+          <a
+            href={`https://www.instagram.com/reel/${r.code}/`}
+            target="_blank"
+            rel="noopener"
+            class="reel group block w-[250px] shrink-0 snap-center overflow-hidden rounded-3xl bg-white/5 ring-1 ring-white/10 sm:w-[280px]"
+          >
+            <span class="relative block">
+              <ProductArt art={r.art} class="aspect-[4/5] w-full !rounded-none" />
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </span>
+            <span class="block border-t border-white/10 p-4 text-sm font-medium text-cream-200/90">{r.caption}<span class="mt-1 block text-gold-300">Watch on Instagram</span></span>
+          </a>
         ))}
       </div>
     </div>
@@ -210,7 +212,7 @@ const showcase = [
       <p class="section-eyebrow justify-center"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>Simple as a message</p>
       <h2 class="section-title">Ordering in 3 easy steps</h2>
     </div>
-    <div class="mt-12 grid gap-5 md:grid-cols-3">
+    <div class="steps mt-12 grid gap-5 md:grid-cols-3">
       {[
         { n: '1', t: 'Share your design on WhatsApp', d: 'Send your photo, logo or idea to us on WhatsApp. Tell us the occasion and we will suggest the perfect gift and size.' },
         { n: '2', t: 'We craft it in our factory', d: 'Our team cuts, prints and finishes your gift with care. We share a preview for your approval before final finishing.' },

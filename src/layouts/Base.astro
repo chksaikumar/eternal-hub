@@ -21,6 +21,7 @@ const canonical = `${site}${path}`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <script is:inline>document.documentElement.classList.add('moves')</script>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
@@ -49,5 +50,13 @@ const canonical = `${site}${path}`;
     </main>
     <Footer />
     <SocialProofToast />
+    <script>
+      // Each piece is "cut" the first time it scrolls into view.
+      const seen = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-cut'); seen.unobserve(e.target); } }),
+        { threshold: 0.2 }
+      );
+      document.querySelectorAll('.lasercut, .steps').forEach((el) => seen.observe(el));
+    </script>
   </body>
 </html>

@@ -22,7 +22,6 @@ export type Product = {
 export const LINES = [
   {
     id: 'logo-mounts',
-    photo: '/products/logo-mounts.jpg',
     name: 'Acrylic Logo Mounts',
     tagline: 'Our hero product. From Rs 599.',
     blurb:
@@ -31,7 +30,7 @@ export const LINES = [
   },
   {
     id: 'cutout-frames',
-    photo: '/products/cutout-frame.jpg',
+    photo: '/products/cutout-art.jpg',
     name: 'Cutout Acrylic Frames',
     tagline: 'Statement pieces, up to 1 ft x 2 ft.',
     blurb:
@@ -48,7 +47,6 @@ export const LINES = [
   },
   {
     id: 'magnets',
-    photo: '/products/fridge-magnets.jpg',
     name: 'Fridge Magnets',
     tagline: 'Small gifts, big smiles.',
     blurb:
@@ -57,7 +55,6 @@ export const LINES = [
   },
   {
     id: 'divine',
-    photo: '/products/divine.jpg',
     name: 'Divine Collection',
     tagline: 'Lord Venkateshwara Swamy acrylic art.',
     blurb:
@@ -66,7 +63,6 @@ export const LINES = [
   },
   {
     id: 'return-gifts',
-    photo: '/products/return-gifts.jpg',
     name: 'Return Gifts',
     tagline: 'Weddings, birthdays, housewarmings.',
     blurb:
@@ -86,7 +82,6 @@ export const LINES = [
 export const PRODUCTS: Product[] = [
   {
     id: 'premium-logo-mount',
-  photo: '/products/logo-mounts.jpg',
     name: 'Premium Acrylic Logo Mount',
     line: 'logo-mounts',
     blurb: 'Your business logo in raised 3D acrylic.',
@@ -98,7 +93,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'cutout-statement-frame',
-  photo: '/products/cutout-frame.jpg',
+  photo: '/products/cutout-art.jpg',
     name: 'Cutout Acrylic Photo Frame',
     line: 'cutout-frames',
     blurb: 'Bold 1 ft x 2 ft statement pieces.',
@@ -121,7 +116,6 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'acrylic-fridge-magnets',
-  photo: '/products/fridge-magnets.jpg',
     name: 'Custom Acrylic Fridge Magnets',
     line: 'magnets',
     blurb: 'Photo magnets in any shape.',
@@ -133,7 +127,6 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'venkateshwara-art',
-  photo: '/products/divine.jpg',
     name: 'Lord Venkateshwara Swamy Acrylic Art',
     line: 'divine',
     blurb: 'Divine art for puja rooms.',
@@ -145,7 +138,6 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'wedding-return-gifts',
-  photo: '/products/return-gifts.jpg',
     name: 'Wedding Return Gifts',
     line: 'return-gifts',
     blurb: 'Keepsakes your guests will treasure.',
@@ -167,7 +159,6 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'birthday-return-gifts',
-  photo: '/products/return-gifts.jpg',
     name: 'Birthday Return Gifts',
     line: 'return-gifts',
     blurb: 'Party favours kids and adults love.',
@@ -178,7 +169,6 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'housewarming-gifts',
-  photo: '/products/divine.jpg',
     name: 'Housewarming Return Gifts',
     line: 'return-gifts',
     blurb: 'Blessings your guests take home.',

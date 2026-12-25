@@ -9,7 +9,7 @@ const { product } = Astro.props;
 const lineName = LINES.find((l) => l.id === product.line)?.name ?? '';
 ---
 
-<div class="card group flex flex-col overflow-hidden !p-0">
+<div class="lasercut card group flex flex-col overflow-hidden !p-0">
   {product.photo ? (
     <div class="overflow-hidden">
       <img
